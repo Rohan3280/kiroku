@@ -45,6 +45,15 @@ class S {
   String get nobody => _('No speech was found in this recording.', 'この録音から話し声が見つかりませんでした。');
   String get working => _('Writing up a meeting', '会議をまとめています');
 
+  String get light => _('Secure and featherlight', '安全・軽やか');
+  String get secure => _('Secure', '安全');
+  String get secureWhy => _('Your meeting is written up on this phone. It never goes to a server.', '会議はこのスマホの中でまとめるため、サーバーには送られません。');
+  String get lowMemory => _('Low memory', '省メモリ');
+  String get lowMemoryWhy => _(
+    'The summary model keeps its working memory in 8 bits instead of 16, so it needs 102 MB, not 192.',
+    '要約モデルの作業メモリを16ビットではなく8ビットで持つので、192 MBが102 MBで済みます。',
+  );
+
   String get play => _('Play', '再生');
   String get pausePlay => _('Pause', '一時停止');
   String get back => _('Back', '戻る');

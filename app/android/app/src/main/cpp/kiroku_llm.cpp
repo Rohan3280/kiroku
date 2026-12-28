@@ -75,6 +75,10 @@ Java_cloud_rahulsharma_kiroku_Llm_open(JNIEnv * env, jobject, jbyteArray path, j
     llama_context_params cp = llama_context_default_params();
     cp.n_ctx = context;
     cp.n_batch = 256;
+    // Store the KV cache in 8 bits instead of 16: 102 MB, not 192, at the same speed.
+    cp.type_k = GGML_TYPE_Q8_0;
+    cp.type_v = GGML_TYPE_Q8_0;
+    cp.flash_attn_type = LLAMA_FLASH_ATTN_TYPE_ENABLED;  // 8-bit values need it
     cp.n_threads = threads;
     cp.n_threads_batch = threads;
     e->ctx = llama_init_from_model(e->model, cp);

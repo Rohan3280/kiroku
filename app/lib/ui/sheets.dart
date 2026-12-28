@@ -56,6 +56,25 @@ Future<bool> confirmSheet(BuildContext context, String ask, String yes, String n
     ) ??
     false;
 
+/// Why the app is secure and needs little memory.
+Future<void> whySheet(BuildContext context) => _sheet<void>(context, (c) {
+  final s = S.of(c);
+  return Column(
+    mainAxisSize: MainAxisSize.min,
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      Text(s.secure, style: Look.title.copyWith(fontSize: 23)),
+      const SizedBox(height: 6),
+      Text(s.secureWhy, style: Look.body),
+      const SizedBox(height: 22),
+      Text(s.lowMemory, style: Look.title.copyWith(fontSize: 23)),
+      const SizedBox(height: 6),
+      Text(s.lowMemoryWhy, style: Look.body),
+      const SizedBox(height: 8),
+    ],
+  );
+});
+
 Future<String?> editSheet(BuildContext context, String title, String text) => _sheet<String>(context, (_) => _Edit(title, text));
 
 class _Edit extends StatefulWidget {

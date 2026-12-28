@@ -46,6 +46,19 @@ and makes up words when it hears silence. Kiroku cuts in the middle of pauses, k
 **Long meetings.** The summary model reads about 700 characters at a time. Longer meetings are summed up
 in parts, and then the parts are.
 
+**Why the KV cache is 8-bit.** The KV cache is what the summary model remembers of the text it has read.
+llama.cpp normally keeps it in 16 bits. I compared three sizes on the phone, and on a laptop checked how the
+wording of 26 to-dos changed:
+
+| KV cache | Size | Peak memory, summary model only | Writing speed | To-dos worded differently |
+|---|---|---|---|---|
+| 16-bit | 192 MB | 1355 MB | 11 to 12 tokens/s | |
+| **8-bit** | 102 MB | 1268 MB | 12 to 13 tokens/s | 3, small changes |
+| 4-bit | 54 MB | 1220 MB | 12 tokens/s | 6, one lost the person's name |
+
+8-bit saves most of the memory and keeps the names, so Kiroku uses it. I study the same problem for long
+Japanese texts in [kv-cache-ja](https://github.com/Rohan3280/kv-cache-ja).
+
 ## How good is it
 
 **Speech to text**, share of characters that were wrong, cut the same way as in the app:
@@ -74,12 +87,13 @@ mishearings are not counted here. The meetings are in `tools/meeting/final.json`
 | Made-up meeting, 87 seconds | 13 s | 3 s | 4 s | 7 s | 27 s |
 | The two test meetings repeated, 27 minutes | 138 s | 3 s | 35 s | 64 s | 4 min |
 
-Memory peaks at about 1.9 GB, for short and long recordings alike. Most of that is the summary model, which is
+These times are from before the 8-bit cache, which did not slow the model down. With it, memory peaked at
+about 1.8 GB on the 87-second meeting. Most of that is the summary model, which is
 only loaded after the speech model is done.
 
 ## Limits
 
-- Android only, 8.0 or newer. The summary needs a 64-bit phone from about 2018 or later, with about 1.9 GB of memory free.
+- Android only, 8.0 or newer. The summary needs a 64-bit phone from about 2018 or later, with about 1.8 GB of memory free.
 - It does not know who is speaking. A name appears on a to-do only when somebody says it.
 - Names are recognised by their ending (さん, くん, 課長). A bare surname is missed.
 - The summary can be wrong. In one test it said the demo accounts were ready when someone had said "not yet".

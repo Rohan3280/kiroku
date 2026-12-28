@@ -172,7 +172,17 @@ class _MeetingPageState extends State<MeetingPage> {
                             else if (_lines.isEmpty)
                               Text(s.nobody, style: Look.body),
                             if (m.summary != null) SelectableText(m.summary!, style: Look.body),
-                            if (m.summary != null) const SizedBox(height: 20),
+                            if (m.summary != null)
+                              Align(
+                                alignment: Alignment.centerRight,
+                                child: Press(
+                                  onTap: () => whySheet(context),
+                                  child: Padding(
+                                    padding: const EdgeInsets.fromLTRB(20, 14, 0, 16),
+                                    child: Text(s.light, style: Look.small.copyWith(fontSize: 12)),
+                                  ),
+                                ),
+                              ),
                             for (final t in _tasks)
                               _TaskRow(
                                 t,
