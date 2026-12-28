@@ -35,7 +35,7 @@ flowchart LR
     split --> sum[<b>LLM-jp 1.8B</b><br>要約を書く]
     words --> page([会議のページ])
     sum --> page
-    page ~~~ gap["&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"]
+    page ~~~ gap["&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"]
     style gap fill:none,stroke:none
 ```
 
