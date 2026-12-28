@@ -1,0 +1,5 @@
+models/
+third_party/
+tools/.venv/
+*.wav
+build/

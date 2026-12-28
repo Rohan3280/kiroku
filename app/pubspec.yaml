@@ -1,0 +1,43 @@
+name: kiroku
+description: "Records a meeting and writes it up, all on the phone."
+publish_to: 'none'
+version: 0.1.0+1
+
+environment:
+  sdk: ^3.12.2
+
+dependencies:
+  drift: ^2.36.0
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  just_audio: ^0.10.6
+  lucide_icons_flutter: ^4.0.5
+  sherpa_onnx: ^2.0.4
+  super_sliver_list: ^0.4.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  drift_dev: ^2.36.0
+  build_runner: ^2.15.1
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/fonts/OFL-ZenKaku.txt
+    - assets/fonts/OFL-Shippori.txt
+  fonts:
+    - family: Zen
+      fonts:
+        - asset: assets/fonts/ZenKakuGothicNew-Regular.ttf
+        - asset: assets/fonts/ZenKakuGothicNew-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/ZenKakuGothicNew-Bold.ttf
+          weight: 700
+    - family: Mincho
+      fonts:
+        - asset: assets/fonts/ShipporiMincho-SemiBold.ttf
+          weight: 600

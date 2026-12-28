@@ -1,0 +1,13 @@
+<meta charset=utf-8><style>
+@font-face{font-family:M;src:url(../app/assets/fonts/ShipporiMincho-SemiBold.ttf)}@font-face{font-family:Z;src:url(../app/assets/fonts/ZenKakuGothicNew-Medium.ttf)}
+body{margin:0;background:#f4f1f1;font-family:Z;color:#241a1b;width:1240px;height:560px;display:flex;justify-content:center;gap:90px;padding-top:60px}
+div.c{width:300px;text-align:center;font-size:22px}.i{width:300px;height:300px;border-radius:78px;margin-bottom:22px;position:relative;overflow:hidden;box-shadow:0 1px 0 #ddd}
+.s{display:flex;gap:18px;justify-content:center;margin-top:22px}.s .i{width:64px;height:64px;border-radius:17px;margin:0}svg{width:100%;height:100%;display:block}</style>
+<script>
+const R='#8f1d28',hs=[18,34,26,54,40,62,30,46,22];
+const bars=hs.map((h,i)=>`<rect x="${22+i*6.6}" y="${50-h/2}" width="3.4" height="${h}" rx="1.7" fill="#fff"/>`).join('');
+const A=`<svg viewBox="0 0 100 100"><rect width="100" height="100" fill="${R}"/>${bars}</svg>`;
+const B=`<svg viewBox="0 0 100 100"><rect width="100" height="100" fill="${R}"/><text x="50" y="70" font-family="M" font-size="58" fill="#fff" text-anchor="middle">記</text></svg>`;
+const C=`<svg viewBox="0 0 100 100"><rect width="100" height="100" fill="#fff"/><g fill="${R}"><circle cx="50" cy="36" r="13"/><rect x="24" y="61" width="52" height="4.6" rx="2.3"/><rect x="24" y="73" width="34" height="4.6" rx="2.3"/></g></svg>`;
+[['1. The voice',A],['2. 記 (to record)',B],['3. Sound into notes',C]].forEach(([n,s])=>document.write(`<div class=c><div class=i>${s}</div>${n}<div class=s><div class=i>${s}</div></div></div>`))
+</script>
