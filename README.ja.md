@@ -142,38 +142,3 @@ Motorola Edge 50 Fusion（メモリ12 GB）で測りました。
 27分の録音は8ビットのキャッシュにする前の値ですが、変更後もモデルの速さは落ちませんでした。最大メモリは、短い会議で約1.8 GBでした。
 
 </details>
-
-## 苦手なこと
-
-- 誰が話しているかはわかりません。やることに名前が付くのは、誰かがその名前を口にしたときだけです。
-- 名前は「さん」「くん」「課長」などで見分けます。呼び捨ての名字は見落とします。
-- 要約は間違えることがあります。あるテストでは「まだ」と言ったデモ用アカウントを、用意済みと書きました。下の文字起こしと見比べてください。
-- 音の似た言葉を取り違えます。テストの会議では「公開日」が「公開費」になりました。
-- ルールは標準語向けです。方言ではうまくいかないことがあります。
-- Android 8.0以降の64ビット機（2018年ごろ以降）で、約1.8 GBの空きメモリが必要です。
-
-<details>
-<summary><b>自分でビルドする</b></summary>
-<br>
-
-Flutter 3.44、Android SDK（NDK 28.2）、CMake 3.22が必要です。
-
-```
-git clone --depth 1 --branch v1.2.0 https://github.com/ggml-org/llama.cpp third_party/llama.cpp
-cd app
-flutter test
-flutter build apk
-```
-
-文字起こしの測定をやり直すには、`app/lib/work/models.dart`にある音声認識の4つのファイルを、元の名前のまま`models/asr/`に置いてから実行します。
-
-```
-python -m venv tools/.venv
-tools/.venv/Scripts/pip install sherpa-onnx numpy soundfile
-tools/.venv/Scripts/python tools/get_fleurs.py
-tools/.venv/Scripts/python tools/speech_test.py
-```
-
-</details>
-
-KirokuはAIの助けを借りて作りました。このページとアプリの日本語もAIによる翻訳です。使っている外部のものは[THIRD_PARTY.md](THIRD_PARTY.md)にまとめています。Kiroku自体のコードは[MITライセンス](LICENSE)です。
