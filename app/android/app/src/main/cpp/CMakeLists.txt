@@ -20,6 +20,9 @@ else()
         set(GGML_${feature} ON CACHE BOOL "" FORCE)
     endforeach()
 endif()
+# No folder names from the build computer inside the app.
+get_filename_component(repo ${CMAKE_CURRENT_LIST_DIR}/../../../../../.. ABSOLUTE)
+add_compile_options(-ffile-prefix-map=${repo}/=)
 add_subdirectory(${CMAKE_CURRENT_LIST_DIR}/../../../../../../third_party/llama.cpp llama EXCLUDE_FROM_ALL)
 
 add_library(kiroku_llm SHARED kiroku_llm.cpp)

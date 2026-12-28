@@ -1,8 +1,13 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
     id("dev.flutter.flutter-gradle-plugin")
 }
+
+// KIROKU_KEY is the path of a properties file with storeFile, keyAlias and password.
+val key = System.getenv("KIROKU_KEY")?.let { path -> Properties().apply { file(path).inputStream().use { load(it) } } }
 
 android {
     namespace = "cloud.rahulsharma.kiroku"
@@ -36,10 +41,19 @@ android {
         cmake { path = file("src/main/cpp/CMakeLists.txt"); version = "3.22.1" }
     }
 
+    if (key != null) {
+        signingConfigs.create("release") {
+            storeFile = file(key.getProperty("storeFile"))
+            storePassword = key.getProperty("password")
+            keyAlias = key.getProperty("keyAlias")
+            keyPassword = key.getProperty("password")
+        }
+    }
+
     buildTypes {
         release {
-            // Signed with the debug key: enough to install by hand, not for Google Play.
-            signingConfig = signingConfigs.getByName("debug")
+            // Without the release key, signed with the debug key: enough to install by hand.
+            signingConfig = signingConfigs.getByName(if (key != null) "release" else "debug")
         }
     }
 }
