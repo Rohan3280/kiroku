@@ -24,20 +24,7 @@ Androidスマホで読み取るか、[ダウンロードページ](https://githu
 
 ## 仕組み
 
-```mermaid
-%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#ffffff", "primaryBorderColor": "#8f1d28", "primaryTextColor": "#241a1b", "lineColor": "#8f1d28"}}}%%
-flowchart LR
-    mic([マイク または<br>音声ファイル]) --> cut[無音の位置で<br>区切る]
-    cut --> asr[<b>ReazonSpeech</b><br>文字起こし]
-    asr --> split[文に分ける]
-    split --> rules[ルールで<br>やることを探す]
-    rules --> words[<b>LLM-jp 1.8B</b><br>短い言葉に直す]
-    split --> sum[<b>LLM-jp 1.8B</b><br>要約を書く]
-    words --> page([会議のページ])
-    sum --> page
-    page ~~~ gap["&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"]
-    style gap fill:none,stroke:none
-```
+<img src="docs/how_ja.png" alt="マイクまたは音声ファイルの音を無音の位置で区切り、ReazonSpeechで文字起こしして文に分けます。ルールでやることを探してLLM-jpが短い言葉に直し、要約もLLM-jpが書きます。どちらも会議のページに表示します。">
 
 質問を押すと答えが開きます。
 

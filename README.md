@@ -27,20 +27,7 @@ No meeting at hand? Play a Japanese podcast next to the phone, or open any audio
 
 ## How it works
 
-```mermaid
-%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#ffffff", "primaryBorderColor": "#8f1d28", "primaryTextColor": "#241a1b", "lineColor": "#8f1d28"}}}%%
-flowchart LR
-    mic([Microphone or<br>audio file]) --> cut[Cut at pauses]
-    cut --> asr[<b>ReazonSpeech</b><br>speech to text]
-    asr --> split[Split into<br>sentences]
-    split --> rules[Rules find<br>the to-dos]
-    rules --> words[<b>LLM-jp 1.8B</b><br>words each to-do]
-    split --> sum[<b>LLM-jp 1.8B</b><br>writes the summary]
-    words --> page([Meeting page])
-    sum --> page
-    page ~~~ gap["&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"]
-    style gap fill:none,stroke:none
-```
+<img src="docs/how_en.png" alt="Sound from the microphone or an audio file is cut at pauses, turned into text by ReazonSpeech and split into sentences. Rules find the to-dos and LLM-jp words them; LLM-jp also writes the summary. Both go to the meeting page.">
 
 Click a question to open the answer.
 
