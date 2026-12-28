@@ -67,6 +67,9 @@ Java_cloud_rahulsharma_kiroku_Llm_open(JNIEnv * env, jobject, jbyteArray path, j
     auto * e = new Engine();
     llama_model_params mp = llama_model_default_params();
     mp.n_gpu_layers = 0;
+    // The engine rearranges the weights for the phone's processor. Mapping the file
+    // as well would keep the model in memory twice: 2.4 GB at the peak, not 1.5.
+    mp.load_mode = LLAMA_LOAD_MODE_NONE;
     e->model = llama_model_load_from_file(bytes(env, path).c_str(), mp);
     if (!e->model) { release(e); return 0; }
     llama_context_params cp = llama_context_default_params();

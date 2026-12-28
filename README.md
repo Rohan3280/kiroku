@@ -67,9 +67,19 @@ in parts, and then the parts are.
 An AI wrote and labelled those meetings, and no native speaker has checked them. They are also typed text, so
 mishearings are not counted here. The meetings are in `tools/meeting/final.json`, and `flutter test` repeats the score.
 
+**Speed and memory**, on a Motorola Edge 50 Fusion (12 GB of memory):
+
+| Recording | Heard | Model loaded | To-dos | Summary | Total |
+|---|---|---|---|---|---|
+| Made-up meeting, 87 seconds | 13 s | 3 s | 4 s | 7 s | 27 s |
+| The two test meetings repeated, 27 minutes | 138 s | 3 s | 35 s | 64 s | 4 min |
+
+Memory peaks at about 1.9 GB, for short and long recordings alike. Most of that is the summary model, which is
+only loaded after the speech model is done.
+
 ## Limits
 
-- Android only, 8.0 or newer. The summary needs a 64-bit phone from about 2018 or later.
+- Android only, 8.0 or newer. The summary needs a 64-bit phone from about 2018 or later, with about 1.9 GB of memory free.
 - It does not know who is speaking. A name appears on a to-do only when somebody says it.
 - Names are recognised by their ending (さん, くん, 課長). A bare surname is missed.
 - The summary can be wrong. In one test it said the demo accounts were ready when someone had said "not yet".

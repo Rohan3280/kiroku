@@ -14,7 +14,13 @@ void main() {
   final show = Platform.environment['SHOW'] != null;
   // The rules were written with the first four sets. They had never seen "final"
   // when it was scored, so the readme uses that score.
-  for (final (set, leastFound, leastRight, mostFalse) in [('more', 5, 5, 0), ('held', 7, 7, 0), ('fresh', 26, 25, 0), ('fresh2', 26, 19, 0), ('final', 28, 16, 10)]) {
+  for (final (set, leastFound, leastRight, mostFalse) in [
+    ('more', 5, 5, 0),
+    ('held', 7, 7, 0),
+    ('fresh', 26, 25, 0),
+    ('fresh2', 26, 19, 0),
+    ('final', 28, 16, 10),
+  ]) {
     test('finds the to-dos in "$set"', () {
       var total = 0, found = 0, right = 0, wrong = 0;
       for (final m in jsonDecode(File('../tools/meeting/$set.json').readAsStringSync()) as List) {

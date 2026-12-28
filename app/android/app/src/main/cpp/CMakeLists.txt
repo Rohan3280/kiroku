@@ -1,4 +1,6 @@
 cmake_minimum_required(VERSION 3.22.1)
+# Flutter asks for a debug build here, and an unoptimised engine is unusably slow.
+set(CMAKE_BUILD_TYPE Release CACHE STRING "" FORCE)
 project(kiroku_llm LANGUAGES C CXX)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)

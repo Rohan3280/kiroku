@@ -15,7 +15,8 @@ class Llm {
         if (handle != 0L) return true
         if (!supported) return false
         System.loadLibrary("kiroku_llm")
-        handle = open(path.toByteArray(), 2048, fastCores())
+        // Our longest prompt and answer need under 1000 tokens. Every 1000 cost 200 MB of KV cache.
+        handle = open(path.toByteArray(), 1024, fastCores())
         return handle != 0L
     }
 

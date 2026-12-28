@@ -55,6 +55,7 @@ class Desk {
     await db.clearText(m.id);
     await db.change(m.id, const MeetingsCompanion(stage: Value(Stage.hearing), summary: Value(null)));
     progress.value = (m.id, 0);
+    await Native.llmFree(); // both models at once would need 2.4 GB
     final lines = <Line>[];
     await for (final h in hear(m.audio, folder)) {
       switch (h) {
