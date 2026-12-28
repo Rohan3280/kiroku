@@ -38,6 +38,8 @@ flowchart LR
     split --> sum[<b>LLM-jp 1.8B</b><br>writes the summary]
     words --> page([Meeting page])
     sum --> page
+    page ~~~ gap["&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"]
+    style gap fill:none,stroke:none
 ```
 
 Click a question to open the answer.
